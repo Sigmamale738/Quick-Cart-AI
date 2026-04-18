@@ -14,3 +14,207 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * @summary Create user account
+ */
+export const SignupBody = zod.object({
+  name: zod.string(),
+  email: zod.string(),
+  password: zod.string(),
+});
+
+export const SignupResponse = zod.object({
+  user: zod.object({
+    id: zod.number(),
+    name: zod.string(),
+    email: zod.string(),
+  }),
+  token: zod.string(),
+});
+
+/**
+ * @summary Login user
+ */
+export const LoginBody = zod.object({
+  email: zod.string(),
+  password: zod.string(),
+});
+
+export const LoginResponse = zod.object({
+  user: zod.object({
+    id: zod.number(),
+    name: zod.string(),
+    email: zod.string(),
+  }),
+  token: zod.string(),
+});
+
+/**
+ * @summary List products
+ */
+export const GetProductsQueryParams = zod.object({
+  search: zod.coerce.string().optional(),
+  category: zod.coerce.string().optional(),
+});
+
+export const GetProductsResponseItem = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  category: zod.string(),
+  price: zod.number(),
+  imageUrl: zod.string(),
+  rating: zod.number(),
+  stock: zod.number(),
+});
+export const GetProductsResponse = zod.array(GetProductsResponseItem);
+
+/**
+ * @summary Add product
+ */
+export const CreateProductBody = zod.object({
+  name: zod.string(),
+  category: zod.string(),
+  price: zod.number(),
+  imageUrl: zod.string(),
+  rating: zod.number(),
+  stock: zod.number(),
+});
+
+export const CreateProductResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  category: zod.string(),
+  price: zod.number(),
+  imageUrl: zod.string(),
+  rating: zod.number(),
+  stock: zod.number(),
+});
+
+/**
+ * @summary Edit product
+ */
+export const UpdateProductParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateProductBody = zod.object({
+  name: zod.string(),
+  category: zod.string(),
+  price: zod.number(),
+  imageUrl: zod.string(),
+  rating: zod.number(),
+  stock: zod.number(),
+});
+
+export const UpdateProductResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  category: zod.string(),
+  price: zod.number(),
+  imageUrl: zod.string(),
+  rating: zod.number(),
+  stock: zod.number(),
+});
+
+/**
+ * @summary Delete product
+ */
+export const DeleteProductParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const DeleteProductResponse = zod.object({
+  success: zod.boolean(),
+});
+
+/**
+ * @summary List current user orders
+ */
+export const GetOrdersResponseItem = zod.object({
+  id: zod.number(),
+  userId: zod.number(),
+  totalPrice: zod.number(),
+  status: zod.string(),
+  address: zod.string(),
+  createdAt: zod.string(),
+  items: zod.array(
+    zod.object({
+      product: zod.object({
+        id: zod.number(),
+        name: zod.string(),
+        category: zod.string(),
+        price: zod.number(),
+        imageUrl: zod.string(),
+        rating: zod.number(),
+        stock: zod.number(),
+      }),
+      quantity: zod.number(),
+    }),
+  ),
+});
+export const GetOrdersResponse = zod.array(GetOrdersResponseItem);
+
+/**
+ * @summary Create order with mock payment
+ */
+export const CreateOrderBody = zod.object({
+  address: zod.string(),
+  paymentMethod: zod.string(),
+  items: zod.array(
+    zod.object({
+      productId: zod.number(),
+      quantity: zod.number(),
+    }),
+  ),
+});
+
+export const CreateOrderResponse = zod.object({
+  id: zod.number(),
+  userId: zod.number(),
+  totalPrice: zod.number(),
+  status: zod.string(),
+  address: zod.string(),
+  createdAt: zod.string(),
+  items: zod.array(
+    zod.object({
+      product: zod.object({
+        id: zod.number(),
+        name: zod.string(),
+        category: zod.string(),
+        price: zod.number(),
+        imageUrl: zod.string(),
+        rating: zod.number(),
+        stock: zod.number(),
+      }),
+      quantity: zod.number(),
+    }),
+  ),
+});
+
+/**
+ * @summary Suggest products from a natural language grocery request
+ */
+export const AiOrderBody = zod.object({
+  message: zod.string(),
+});
+
+export const AiOrderResponse = zod.object({
+  intent: zod.string(),
+  confirmationMessage: zod.string(),
+  products: zod.array(
+    zod.object({
+      product: zod.object({
+        id: zod.number(),
+        name: zod.string(),
+        category: zod.string(),
+        price: zod.number(),
+        imageUrl: zod.string(),
+        rating: zod.number(),
+        stock: zod.number(),
+      }),
+      quantity: zod.number(),
+    }),
+  ),
+  totalPrice: zod.number(),
+});

@@ -8,3 +8,90 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface User {
+  id: number;
+  name: string;
+  email: string;
+}
+
+export interface AuthSignupRequest {
+  name: string;
+  email: string;
+  password: string;
+}
+
+export interface AuthLoginRequest {
+  email: string;
+  password: string;
+}
+
+export interface AuthResponse {
+  user: User;
+  token: string;
+}
+
+export interface Product {
+  id: number;
+  name: string;
+  category: string;
+  price: number;
+  imageUrl: string;
+  rating: number;
+  stock: number;
+}
+
+export interface ProductInput {
+  name: string;
+  category: string;
+  price: number;
+  imageUrl: string;
+  rating: number;
+  stock: number;
+}
+
+export interface OrderItemInput {
+  productId: number;
+  quantity: number;
+}
+
+export interface CreateOrderRequest {
+  address: string;
+  paymentMethod: string;
+  items: OrderItemInput[];
+}
+
+export interface OrderItem {
+  product: Product;
+  quantity: number;
+}
+
+export interface Order {
+  id: number;
+  userId: number;
+  totalPrice: number;
+  status: string;
+  address: string;
+  createdAt: string;
+  items: OrderItem[];
+}
+
+export interface AiOrderRequest {
+  message: string;
+}
+
+export interface AiSuggestionResponse {
+  intent: string;
+  confirmationMessage: string;
+  products: OrderItem[];
+  totalPrice: number;
+}
+
+export interface DeleteResponse {
+  success: boolean;
+}
+
+export type GetProductsParams = {
+  search?: string;
+  category?: string;
+};
